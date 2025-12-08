@@ -9,8 +9,8 @@ services:
       - "80:80"
     volumes:
       - ./fe_build:/usr/local/apache2/htdocs:ro
-      - /etc/letsencrypt/live/ivoplaninic.net:/etc/letsencrypt/live/ivoplaninic.net:ro
-      - /etc/letsencrypt/archive/ivoplaninic.net:/etc/letsencrypt/archive/ivoplaninic.net:ro
+      - /etc/letsencrypt/live/labreport.ivoplaninic.net:/etc/letsencrypt/live/labreport.ivoplaninic.net:ro
+      - /etc/letsencrypt/archive/labreport.ivoplaninic.net:/etc/letsencrypt/archive/labreport.ivoplaninic.net:ro
     restart: unless-stopped
 
 #   vite:
