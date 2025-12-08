@@ -9,7 +9,6 @@ services:
       - "80:80"
     volumes:
       - ./backend/apache/httpd.conf:/usr/local/apache2/conf/httpd.conf:ro
-      - ./backend/apache/vhost.conf:/usr/local/apache2/conf/extra/httpd-vhosts.conf:ro
       - /etc/letsencrypt/live/ivoplaninic.net:/etc/letsencrypt/live/ivoplaninic.net:ro
       - /etc/letsencrypt/archive/ivoplaninic.net:/etc/letsencrypt/archive/ivoplaninic.net:ro
     depends_on:
