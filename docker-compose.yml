@@ -11,23 +11,20 @@ services:
       - ./backend/apache/httpd.conf:/usr/local/apache2/conf/httpd.conf:ro
       - /etc/letsencrypt/live/ivoplaninic.net:/etc/letsencrypt/live/ivoplaninic.net:ro
       - /etc/letsencrypt/archive/ivoplaninic.net:/etc/letsencrypt/archive/ivoplaninic.net:ro
-    depends_on:
-      - vite
-    networks:
-      - labreport_network
     restart: unless-stopped
+    network_mode: host
 
-  vite:
-    build:
-      context: ./frontend/lab_report_calculator
-      dockerfile: Dockerfile
-    container_name: labreport_vite
-    environment:
-      - NODE_ENV=production
-    networks:
-      - labreport_network
-    restart: unless-stopped
-
-networks:
-  labreport_network:
-    driver: bridge
+#   vite:
+#     build:
+#       context: ./frontend/lab_report_calculator
+#       dockerfile: Dockerfile
+#     container_name: labreport_vite
+#     environment:
+#       - NODE_ENV=production
+#     networks:
+#       - labreport_network
+#     restart: unless-stopped
+#
+# networks:
+#   labreport_network:
+#     driver: bridge
