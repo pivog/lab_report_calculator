@@ -44,6 +44,21 @@ function countDecimalPlacesFromString(str: string): number {
     return trimmed.split('.')[1].length;
 }
 
+function roundToSignificantFigures(value: Decimal, sigFigs: number): string {
+    if (value.isZero()) {
+        return '0';
+    }
+
+    // Get the order of magnitude
+    const log = value.abs().log(10).floor().toNumber();
+    
+    // Calculate the number of decimal places needed
+    const decimalPlaces = Math.max(0, sigFigs - 1 - log);
+    
+    // Round and format
+    return value.toFixed(decimalPlaces);
+}
+
 function calculateMeanAndUncertainty(values: number[], originalStrings: string[]): { mean: string; uncertainty: string } {
     // Use Decimal.js for high-precision arithmetic
     const decimalValues = values.map(v => new Decimal(v));
@@ -58,12 +73,14 @@ function calculateMeanAndUncertainty(values: number[], originalStrings: string[]
     const range = max.minus(min);
     const uncertainty = range.dividedBy(2);
 
+    // Round uncertainty to 1 significant figure
+    const uncertaintyRounded = roundToSignificantFigures(uncertainty, 1);
+
     // Find minimum decimal places from original string representations
     const minDecimalPlaces = Math.min(...originalStrings.map(countDecimalPlacesFromString));
 
-    // Round to minimum decimal places and preserve trailing zeros
+    // Round mean to minimum decimal places and preserve trailing zeros
     const meanRounded = mean.toFixed(minDecimalPlaces);
-    const uncertaintyRounded = uncertainty.toFixed(minDecimalPlaces);
 
     return { mean: meanRounded, uncertainty: uncertaintyRounded };
 }
