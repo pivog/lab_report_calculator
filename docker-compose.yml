@@ -2,20 +2,16 @@ version: '3.8'
 
 services:
   apache:
-    image: httpd:2.4
+    build: ./backend/
     container_name: labreport_apache
     ports:
       - "443:443"
       - "80:80"
     volumes:
-      - ./fe_build:/var/www/html:ro
-      - ./backend/apache/httpd.conf:/usr/local/apache2/conf/httpd.conf:ro
-      - ./backend/apache/vhost.conf:/usr/local/apache2/conf/extra/httpd-vhosts.conf:ro
+      - ./fe_build:/usr/local/apache2/htdocs:ro
       - /etc/letsencrypt/live/ivoplaninic.net:/etc/letsencrypt/live/ivoplaninic.net:ro
       - /etc/letsencrypt/archive/ivoplaninic.net:/etc/letsencrypt/archive/ivoplaninic.net:ro
-      - ./../fe_build:/ver/www/html:ro
     restart: unless-stopped
-    network_mode: host
 
 #   vite:
 #     build:
